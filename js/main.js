@@ -153,7 +153,7 @@
       '#ain-app .note',
       '#ain-app .ecow',
       '#ain-app .mq',
-      '#ain-app .na',
+      '#ain-app .news-carousel',
       '#ain-app .rt > div',
       '#ain-app .fin h2',
       '#ain-app .fin .lead',
@@ -292,4 +292,50 @@
   } else {
     window.addEventListener('resize', sizeTracers);
   }
+  /* ---------- 10) news: one horizontal row, any number of cards ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.news-carousel'), function (carousel) {
+    var track = carousel.querySelector('.nws');
+    var previous = carousel.querySelector('.news-prev');
+    var next = carousel.querySelector('.news-next');
+    if (!track || !previous || !next) return;
+
+    carousel.classList.add('is-ready');
+    previous.hidden = false;
+    next.hidden = false;
+
+    function updateNewsButtons() {
+      var max = Math.max(0, track.scrollWidth - track.clientWidth);
+      previous.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+    }
+
+    function moveNews(direction) {
+      var cards = track.querySelectorAll('.na');
+      if (cards.length < 2) return;
+      var step = cards[1].offsetLeft - cards[0].offsetLeft;
+      var max = Math.max(0, track.scrollWidth - track.clientWidth);
+      var destination = Math.max(0, Math.min(max, track.scrollLeft + direction * step));
+      var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: destination, behavior: lessMotion ? 'auto' : 'smooth' });
+    }
+
+    previous.addEventListener('click', function () { moveNews(-1); });
+    next.addEventListener('click', function () { moveNews(1); });
+    track.addEventListener('scroll', updateNewsButtons, { passive: true });
+    track.addEventListener('keydown', function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveNews(event.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+    if ('ResizeObserver' in window) {
+      var newsObserver = new ResizeObserver(updateNewsButtons);
+      newsObserver.observe(track);
+    } else {
+      window.addEventListener('resize', updateNewsButtons);
+    }
+    updateNewsButtons();
+  });
+
 })();

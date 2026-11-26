@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="assets/logo/ainocean-mark.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo/ainocean-mark.png">
-<link rel="stylesheet" href="css/style.css?v=original-restored-20261112">
+<link rel="stylesheet" href="css/style.css?v=news-carousel-20261126">
 </head>
 <body>
 
@@ -277,8 +277,8 @@
     <p class="note">용량과 일정은 계획 기준 예상치이며, 협약 진행 상황에 따라 조정됩니다.</p>
     <div class="nw3">
       <article class="nc">
-        <div class="th" style="background-image:url(assets/img/gallery-president.jpg)"><span class="tg">회담</span></div>
-        <div class="bd"><p class="wn">2025.11</p><h3>‘AI 국가 전환 프로젝트’ 파라과이 대통령 회담</h3><p>파라과이 정부와 AI 국가 전환 프로젝트 추진 논의</p></div>
+        <div class="th" style="background-image:url(assets/img/news-ande-power-mou.jpg)"><span class="tg">MOU</span></div>
+        <div class="bd"><p class="wn">2026.11</p><h3>파라과이 국영전력청 ANDE와 전력공급 검토 MOU 체결</h3><p>현지 자회사 ASTI 에너지를 통해 전력공급 가능성과 계통 접속 여건 검토</p></div>
       </article>
       <article class="nc">
         <div class="th" style="background-image:url(assets/img/gallery-pti-mou.jpg)"><span class="tg">MOU</span></div>
@@ -346,31 +346,48 @@
       <p class="idx"><i></i><b>08</b> News<i></i></p>
       <h2>아이노션의 <br class="nb">주요 소식</h2>
     </div>
-    <div class="nws">
-      <a class="na" href="https://it.chosun.com/news/articleView.html?idxno=2023092150841" target="_blank" rel="noopener">
-        <div class="nth" style="background-image:url(assets/img/news-ai-national-transition.jpg)"></div>
-        <div class="nbd">
-          <p class="wn">IT조선 · 2025.11.12</p>
-          <h3>블래드 그룹-파라과이 정부 ‘AI 국가 전환 프로젝트’ 추진</h3>
-          <span class="ar">기사 보기 →</span>
-        </div>
-      </a>
-      <a class="na" href="https://n.news.naver.com/mnews/article/029/0003033144?sid=105" target="_blank" rel="noopener">
-        <div class="nth" style="background-image:url(assets/img/news-us-hq-workshop.jpg)"></div>
-        <div class="nbd">
-          <p class="wn">디지털타임스 · 2026.06.23</p>
-          <h3>BLAD GROUP 美 본사, 우수 인재 초청 AI 체험학습 진행</h3>
-          <span class="ar">기사 보기 →</span>
-        </div>
-      </a>
-      <a class="na" href="https://www.donga.com/news/Economy/article/all/20260904/134606505/1" target="_blank" rel="noopener">
-        <div class="nth" style="background-image:url(assets/img/news-latam-infra.jpg)"></div>
-        <div class="nbd">
-          <p class="wn">동아일보 · 2026.09.04</p>
-          <h3>아이노션, 파라과이 국책기관과 손잡고 중남미 AI 인프라 사업 본격화</h3>
-          <span class="ar">기사 보기 →</span>
-        </div>
-      </a>
+    <div class="news-carousel" role="region" aria-label="뉴스 목록">
+      <button class="news-arrow news-prev" type="button" aria-label="이전 뉴스" aria-controls="news-track" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <!-- Add more .na cards inside this track in the desired display order (left to right). -->
+      <div class="nws" id="news-track" tabindex="0" role="group" aria-label="뉴스 목록">
+        <a class="na" href="https://biz.chosun.com/industry/business_info/2026/11/24/TDHPN6ZO5ZHU5BEOVFAHO7EAEY/" target="_blank" rel="noopener">
+          <div class="nth" style="background-image:url(assets/img/news-ande-power-mou.jpg)"></div>
+          <div class="nbd">
+            <p class="wn">조선비즈 · 2026.11.24</p>
+            <h3>아이노션, 파라과이 국영전력청과 전력공급 검토 MOU… AI 데이터센터 추진</h3>
+            <span class="ar">기사 보기 →</span>
+          </div>
+        </a>
+        <a class="na" href="https://it.chosun.com/news/articleView.html?idxno=2023092150841" target="_blank" rel="noopener">
+          <div class="nth" style="background-image:url(assets/img/news-ai-national-transition.jpg)"></div>
+          <div class="nbd">
+            <p class="wn">IT조선 · 2025.11.12</p>
+            <h3>블래드 그룹-파라과이 정부 ‘AI 국가 전환 프로젝트’ 추진</h3>
+            <span class="ar">기사 보기 →</span>
+          </div>
+        </a>
+        <a class="na" href="https://n.news.naver.com/mnews/article/029/0003033144?sid=105" target="_blank" rel="noopener">
+          <div class="nth" style="background-image:url(assets/img/news-us-hq-workshop.jpg)"></div>
+          <div class="nbd">
+            <p class="wn">디지털타임스 · 2026.06.23</p>
+            <h3>BLAD GROUP 美 본사, 우수 인재 초청 AI 체험학습 진행</h3>
+            <span class="ar">기사 보기 →</span>
+          </div>
+        </a>
+        <a class="na" href="https://www.donga.com/news/Economy/article/all/20260904/134606505/1" target="_blank" rel="noopener">
+          <div class="nth" style="background-image:url(assets/img/news-latam-infra.jpg)"></div>
+          <div class="nbd">
+            <p class="wn">동아일보 · 2026.09.04</p>
+            <h3>아이노션, 파라과이 국책기관과 손잡고 중남미 AI 인프라 사업 본격화</h3>
+            <span class="ar">기사 보기 →</span>
+          </div>
+        </a>
+      </div>
+      <button class="news-arrow news-next" type="button" aria-label="다음 뉴스" aria-controls="news-track" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -432,6 +449,6 @@
 
 </div>
 
-<script src="js/main.js?v=original-restored-20261112" defer></script>
+<script src="js/main.js?v=news-carousel-20261126" defer></script>
 </body>
 </html>

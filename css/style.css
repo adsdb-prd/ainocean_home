@@ -452,7 +452,33 @@ img{max-width:100%}
 @keyframes trace{to{stroke-dashoffset:var(--tr-len,-1000px)}}
 
 /* 08 News */
-#ain-app .nws{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+#ain-app .news-carousel{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:16px;margin-top:8px;position:relative}
+#ain-app .news-carousel.is-ready{grid-template-columns:44px minmax(0,1fr) 44px}
+#ain-app .nws{
+  --news-columns:3;
+  display:grid;grid-auto-flow:column;
+  grid-auto-columns:calc((100% - (var(--news-columns) - 1)*24px)/var(--news-columns));
+  gap:24px;min-width:0;
+  overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scrollbar-width:none;
+  /* Leave room for card hover/focus inside the scroll viewport. */
+  padding:6px 0 16px;margin:-6px 0 -16px;
+}
+#ain-app .nws::-webkit-scrollbar{display:none}
+#ain-app .nws>.na{min-width:0;scroll-snap-align:start}
+#ain-app .nws:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:18px}
+#ain-app .nws>.na:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+#ain-app .news-arrow{
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;padding:0;border:1px solid rgba(12,111,94,.3);
+  border-radius:50%;background:#fff;color:var(--green);cursor:pointer;
+  transition:background .2s ease,color .2s ease,opacity .2s ease;
+}
+#ain-app .news-arrow[hidden]{display:none}
+#ain-app .news-arrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ain-app .news-arrow:hover:not(:disabled){background:var(--green);color:#fff}
+#ain-app .news-arrow:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+#ain-app .news-arrow:disabled{opacity:.3;cursor:default}
 #ain-app .na{
   display:flex;flex-direction:column;
   background:#fff;border:1px solid var(--line-dark);
@@ -513,7 +539,7 @@ img{max-width:100%}
 @media (max-width:1024px){
   #ain-app .w,.hdr .inner{padding:0 32px}
   #ain-app .s{padding:104px 0}
-  #ain-app .nws{grid-template-columns:1fr 1fr}
+  #ain-app .nws{--news-columns:2}
   #ain-app .lgw{grid-template-columns:repeat(4,1fr)}
   #ain-app .mc{padding:26px 22px 24px}
   #ain-app .pl{gap:36px}
@@ -573,7 +599,7 @@ img{max-width:100%}
   /* lighter tiles: the footage carries on through the stat grid */
   #ain-app .kpi>div{background:linear-gradient(180deg,rgba(5,8,10,.44),rgba(5,8,10,.78));padding:18px 10px 22px}
 
-  #ain-app .g3,#ain-app .nw3,#ain-app .eco,#ain-app .rt,#ain-app .fg,#ain-app .nws{grid-template-columns:1fr}
+  #ain-app .g3,#ain-app .nw3,#ain-app .eco,#ain-app .rt,#ain-app .fg{grid-template-columns:1fr}
   #ain-app .nw3{margin-top:60px;gap:20px}
   #ain-app .card{padding:26px 22px 24px;border-radius:18px}
   #ain-app .fct{grid-template-columns:1fr 1fr}
@@ -628,6 +654,11 @@ img{max-width:100%}
 
 /* ---------- 8) narrow tablets / large phones ---------- */
 @media (max-width:700px){
+  #ain-app .nws{--news-columns:1}
+  #ain-app .news-carousel{gap:8px}
+  #ain-app .news-carousel.is-ready{grid-template-columns:36px minmax(0,1fr) 36px}
+  #ain-app .news-arrow{width:36px;height:44px}
+  #ain-app .news-carousel .nbd{padding:20px 16px 22px}
   #ain-app .g3{gap:14px}
   #ain-app .card p:not(.n):not(.fx){margin-bottom:20px}
   #ain-app .cap .big{letter-spacing:-.05em}
